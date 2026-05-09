@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">
+    Saved Jobs
+</h1>
+
+<div class="card shadow border-0 p-4">
+
+    {% for saved in saved_jobs %}
+
+        <div class="border rounded p-3 mb-3">
+
+            <h4>
+                {{ saved.job.title }}
+            </h4>
+
+            <p class="mb-1">
+                {{ saved.job.company_name }}
+            </p>
+
+            <p class="text-muted">
+                {{ saved.job.location }}
+            </p>
+
+            <a
+                href="{% url 'job_detail' saved.job.id %}"
+                class="btn btn-primary btn-sm"
+            >
+                View Job
+            </a>
+
+            <a
+                href="{% url 'remove_saved_job' saved.id %}"
+                class="btn btn-danger btn-sm"
+            >
+                Remove
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <div class="alert alert-warning">
+            No saved jobs yet.
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

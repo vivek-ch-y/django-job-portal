@@ -1,0 +1,65 @@
+{% extends 'base.html' %} {% block content %} {% if job.company_logo %}
+
+<img src="{{ job.company_logo.url }}" class="img-fluid mb-4 rounded" style="height: 100px; object-fit: contain" />
+
+{% endif %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow border-0 p-4">
+            <h1 class="mb-3">{{ job.title }}</h1>
+
+            <h4 class="text-muted">{{ job.company_name }}</h4>
+
+            <hr />
+
+            <p>
+                <strong>Location:</strong>
+                {{ job.location }}
+            </p>
+
+            <p>
+                <strong>Salary:</strong>
+                {{ job.salary }}
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+            </p>
+
+            <p>{{ job.description }}</p>
+
+<div class="mt-4">
+
+    <p class="text-danger">
+        Role: {{ user.profile.role }}
+    </p>
+
+    {% if user.is_authenticated %}
+
+    {% if user.profile.role == 'candidate' %}
+
+    <a href="{% url 'apply_job' job.id %}" class="btn btn-success">
+        Apply Now
+    </a>
+
+    {% endif %}
+
+    {% else %}
+
+    <a href="{% url 'login' %}" class="btn btn-primary">
+        Login To Apply
+    </a>
+
+    {% endif %}
+
+    <a href="{% url 'save_job' job.id %}" class="btn btn-outline-dark ms-2">
+        Save Job
+    </a>
+
+</div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

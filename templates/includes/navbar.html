@@ -1,0 +1,82 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="/"> JobPortal </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item me-3">
+          <a class="nav-link active" href="/"> Home </a>
+        </li>
+
+        <li class="nav-item me-3">
+          <a class="nav-link" href="{% url 'create_job' %}"> Post Job </a>
+        </li>
+
+        <li class="nav-item me-3">
+          <a class="nav-link" href="#"> About </a>
+        </li>
+
+        {% if user.is_authenticated %}
+        {% if user.profile.role == 'candidate' %}
+        
+        <li class="nav-item me-3">
+        
+          <a class="nav-link" href="{% url 'saved_jobs' %}">
+            Saved Jobs
+          </a>
+        
+        </li>
+        
+        {% endif %}
+
+        <li class="nav-item me-3">
+          {% if user.profile.role == 'recruiter' %}
+
+          <a class="nav-link" href="{% url 'recruiter_dashboard' %}">
+            Dashboard
+          </a>
+
+          {% else %}
+
+          <a class="nav-link" href="{% url 'candidate_dashboard' %}">
+            Dashboard
+          </a>
+
+          {% endif %}
+        </li>
+
+        <li class="nav-item me-3">
+          {% if user.profile.profile_image %}
+
+          <img src="{{ user.profile.profile_image.url }}" class="rounded-circle me-2" width="40" height="40"
+            style="object-fit: cover" />
+
+          {% endif %}
+          <span class="text-white"> Hello, {{ user.username }} </span>
+        </li>
+
+        <li class="nav-item">
+          <a class="btn btn-danger" href="{% url 'logout' %}"> Logout </a>
+        </li>
+
+        {% else %}
+
+        <li class="nav-item me-2">
+          <a class="btn btn-outline-light" href="{% url 'register' %}">
+            Register
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="btn btn-primary" href="{% url 'login' %}"> Login </a>
+        </li>
+
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>

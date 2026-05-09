@@ -1,0 +1,344 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Hero Section Start -->
+<section class="hero-section mb-5">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-6">
+
+            <div class="hero-content">
+
+                <h1 class="display-4 fw-bold mb-4">
+                    Find Your Dream Job Today
+                </h1>
+
+                <p class="lead mb-4">
+                    Explore thousands of job opportunities with all the information you need.
+                </p>
+
+                <div class="d-flex gap-3">
+
+                    <a href="#latest-jobs" class="btn btn-primary btn-lg">
+                        Browse Jobs
+                    </a>
+
+                    <a href="{% url 'create_job' %}" class="btn btn-outline-dark btn-lg">
+                        Post a Job
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6 text-center">
+
+            <img
+                src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                class="img-fluid hero-image"
+                alt="Job Portal"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+<!-- Hero Section End -->
+
+
+<!-- Search Section Start -->
+<section class="mb-5">
+
+    <div class="card shadow border-0 p-4">
+
+        <div class="mb-4">
+
+            <input
+                type="text"
+                id="searchInput"
+                class="form-control form-control-lg"
+                placeholder="Search jobs instantly..."
+            >
+
+        </div>
+
+        <form method="GET">
+
+            <div class="row">
+
+                <div class="col-md-5 mb-3">
+
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Search jobs..."
+                        value="{{ request.GET.search }}"
+                    >
+
+                </div>
+
+                <div class="col-md-5 mb-3">
+
+                    <input
+                        type="text"
+                        name="location"
+                        class="form-control"
+                        placeholder="Search location..."
+                        value="{{ request.GET.location }}"
+                    >
+
+                </div>
+
+                <div class="col-md-2 mb-3">
+
+                    <button class="btn btn-primary w-100">
+                        Search
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+<!-- Search Section End -->
+
+
+<!-- Features Section Start -->
+<section class="mt-5">
+
+    <div class="text-center mb-5">
+
+        <h2 class="fw-bold">
+            Why Choose Us
+        </h2>
+
+        <p class="text-muted">
+            Best platform for job seekers and recruiters
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="card shadow border-0 p-4 h-100">
+
+                <h4>
+                    Thousands of Jobs
+                </h4>
+
+                <p>
+                    Find jobs from top companies around the world.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow border-0 p-4 h-100">
+
+                <h4>
+                    Easy Applications
+                </h4>
+
+                <p>
+                    Apply to jobs quickly with a simple process.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow border-0 p-4 h-100">
+
+                <h4>
+                    Trusted Companies
+                </h4>
+
+                <p>
+                    Connect with verified employers easily.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- Features Section End -->
+
+
+<!-- Latest Jobs Section Start -->
+<section class="mt-5" id="latest-jobs">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold">
+            Latest Jobs
+        </h2>
+
+    </div>
+
+    <div class="row" id="jobsContainer">
+
+        {% for job in jobs %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow border-0 h-100">
+
+                {% if job.company_logo %}
+
+                <img
+                    src="{{ job.company_logo.url }}"
+                    class="card-img-top p-3"
+                    style="height:120px; object-fit:contain;"
+                >
+
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h4 class="card-title">
+
+                        <a
+                            href="{% url 'job_detail' job.id %}"
+                            class="text-decoration-none"
+                        >
+                            {{ job.title }}
+                        </a>
+
+                    </h4>
+
+                    <h6 class="text-muted">
+                        {{ job.company_name }}
+                    </h6>
+
+                    <p class="mt-3">
+                        📍 {{ job.location }}
+                    </p>
+
+                    <p>
+                        💰 {{ job.salary }}
+                    </p>
+
+                    <p>
+                        {{ job.description|truncatewords:20 }}
+                    </p>
+
+                    <a
+                        href="{% url 'job_detail' job.id %}"
+                        class="btn btn-dark"
+                    >
+                        View Details
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+
+            <div class="alert alert-info">
+
+                No jobs available yet.
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+<!-- Latest Jobs Section End -->
+
+
+<!-- AJAX SEARCH SCRIPT -->
+<script>
+
+const searchInput = document.getElementById('searchInput')
+
+const jobsContainer = document.getElementById('jobsContainer')
+
+searchInput.addEventListener('keyup', async function () {
+
+    const query = searchInput.value
+
+    const response = await fetch(
+        `/ajax-search/?query=${query}`
+    )
+
+    const data = await response.json()
+
+    jobsContainer.innerHTML = ''
+
+    data.jobs.forEach(job => {
+
+        jobsContainer.innerHTML += `
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow border-0 h-100">
+
+                <div class="card-body">
+
+                    <h4>
+                        ${job.title}
+                    </h4>
+
+                    <p>
+                        ${job.company}
+                    </p>
+
+                    <p>
+                        📍 ${job.location}
+                    </p>
+
+                    <p>
+                        💰 ${job.salary}
+                    </p>
+
+                    <a
+                        href="/job/${job.id}/"
+                        class="btn btn-dark"
+                    >
+                        View Details
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `
+
+    })
+
+})
+
+</script>
+
+{% endblock %}

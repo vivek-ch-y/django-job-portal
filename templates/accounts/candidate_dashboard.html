@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="mb-4 text-center">
+
+    {% if user.profile.profile_image %}
+
+        <img
+            src="{{ user.profile.profile_image.url }}"
+            class="rounded-circle mb-3"
+            width="120"
+            height="120"
+            style="object-fit:cover;"
+        >
+
+    {% endif %}
+
+    <h3>
+        {{ user.username }}
+    </h3>
+
+    <a
+        href="{% url 'upload_profile_image' %}"
+        class="btn btn-outline-primary btn-sm"
+    >
+        Upload Profile Image
+    </a>
+
+</div>
+<h1 class="mb-4">
+    Candidate Dashboard
+</h1>
+
+<a
+    href="{% url 'upload_resume' %}"
+    class="btn btn-primary mb-4"
+>
+    Upload Resume
+</a>
+
+<div class="card shadow border-0 p-4">
+
+    <h3 class="mb-4">
+        Applied Jobs
+    </h3>
+
+    {% for application in applied_jobs %}
+
+        <div class="border rounded p-3 mb-3">
+
+            <h4>
+                {{ application.job.title }}
+            </h4>
+
+            <p class="mb-1">
+                {{ application.job.company_name }}
+            </p>
+
+            <p class="text-muted">
+                {{ application.job.location }}
+            </p>
+
+            <span class="badge bg-success">
+                Applied
+            </span>
+
+        </div>
+
+        {% if user.profile.resume %}
+
+    <a
+        href="{{ user.profile.resume.url }}"
+        class="btn btn-sm btn-outline-primary mt-2"
+    >
+        View Resume
+    </a>
+
+{% endif %}
+    {% empty %}
+
+        <div class="alert alert-warning">
+            You have not applied to any jobs yet.
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
